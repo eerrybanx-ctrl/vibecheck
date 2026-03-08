@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title></title>
+</head>
+
+<body>
+  
+</body>
+
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeCheck Pro | The Ultimate Friendship Test</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <div class="logo" onclick="location.reload()">Vibe<span>Check</span></div>
+            <div class="nav-actions">
+                <button onclick="showView('gallery-view')" class="icon-btn"><i class="fas fa-th-large"></i></button>
+                <button onclick="showView('login-view')" class="icon-btn"><i class="fas fa-user-circle"></i></button>
+            </div>
+        </header>
+
+        <main>
+            <section id="hero-view" class="view">
+                <div class="hero-card">
+                    <div class="badge">v3.0 Live</div>
+                    <h1>Prove You <br><span>Know Them.</span></h1>
+                    <p>The most advanced friendship analytics tool. Create your vibe profile and challenge the squad.</p>
+                    <div class="hero-btns">
+                        <button class="btn-primary" onclick="showView('login-view')">Get Started</button>
+                        <button class="btn-secondary" onclick="showView('gallery-view')">Explore Feed</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="login-view" class="view hidden">
+                <div class="glass-card">
+                    <h2>Create Identity</h2>
+                    <p>Enter a username to start your dashboard.</p>
+                    <input type="text" id="username" placeholder="Enter Username...">
+                    <button class="btn-primary w-100" onclick="login()">Enter Dashboard</button>
+                </div>
+            </section>
+
+            <section id="dashboard-view" class="view hidden">
+                <div class="dashboard-header">
+                    <h2>Welcome, <span id="dash-user-name"></span></h2>
+                    <button class="btn-sm" onclick="logout()" style="background:rgba(255,0,0,0.2)">Logout</button>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <span class="stat-label">Total Plays</span>
+                        <h3 id="dash-total-plays">0</h3>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Vibe Level</span>
+                        <h3 id="dash-avg-score">Pro</h3>
+                    </div>
+                </div>
+
+                <div class="glass-card mt-2">
+                    <div class="flex-row jc-sb">
+                        <h3>Your Live Quiz</h3>
+                        <button class="btn-primary btn-sm" onclick="renderEditor(); showView('create-view');">Update Quiz</button>
+                    </div>
+                    <div class="link-box mt-1">
+                        <input type="text" id="share-link-input" readonly>
+                        <button class="btn-primary" onclick="copyLink()">Copy</button>
+                        <button class="btn-success" onclick="shareToWhatsApp()" style="background:#25D366; color:white;">
+                            <i class="fab fa-whatsapp"></i> Share
+                        </button>
+                    </div>
+                </div>
+
+                <div class="glass-card mt-2">
+                    <h3><i class="fas fa-history"></i> Recent Activity</h3>
+                    <div id="quiz-history" class="history-list">
+                        </div>
+                </div>
+            </section>
+
+            <section id="create-view" class="view hidden">
+                <div class="editor-info">
+                    <h2>Vibe Studio</h2>
+                    <p>Select the correct answers about yourself.</p>
+                </div>
+                <div id="questions-wrapper"></div>
+                <button class="btn-save w-100" onclick="saveQuiz()" style="background:var(--secondary); margin-top:20px; padding:1.5rem;">Publish & Sync to Cloud</button>
+            </section>
+
+            <section id="play-view" class="view hidden">
+                <h2 id="playing-title">Loading Quiz...</h2>
+                <div id="play-wrapper"></div>
+                <button class="btn-primary w-100" style="margin-top:20px;" onclick="submitQuiz()">Submit Analysis</button>
+            </section>
+
+            <section id="result-view" class="view hidden">
+                <div class="result-card">
+                    <div id="score-circle">0%</div>
+                    <h3 id="result-msg">Calculating...</h3>
+                    
+                    <div class="ad-placeholder" style="margin:20px 0; border:1px dashed #444; padding:20px; border-radius:10px; font-size:0.7rem; color:#666;">
+                        ADVERTISEMENT SLOT<br>(Google AdSense Ready)
+                    </div>
+
+                    <button class="btn-secondary w-100" onclick="location.reload()">Back to Home</button>
+                </div>
+            </section>
+
+            <section id="privacy-view" class="view hidden">
+                <div class="glass-card" style="text-align: left; font-size: 0.9rem; line-height: 1.6;">
+                    <h2>Privacy Policy</h2>
+                    <p>Your privacy is important to us. VibeCheck collects your username and quiz answers to allow others to participate in your friendship test.</p>
+                    <p><strong>Ads:</strong> We use third-party identifiers to serve ads. By using this app, you consent to our use of data for personalized advertising.</p>
+                    <button class="btn-primary" onclick="showView('hero-view')">I Understand</button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 VibeCheck Pro &bull; <span onclick="showView('privacy-view')" style="text-decoration:underline; cursor:pointer;">Privacy Policy</span></p>
+        </footer>
+    </div>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
